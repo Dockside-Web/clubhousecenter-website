@@ -6,17 +6,19 @@
     </div>
 
     <div class="hero-inner">
+        @if (hasSpaces) {
         <div class="space-available">
             <span class="space-dot" aria-hidden="true"></span>
             Space Available
         </div>
+        }
         <h1 class="hero-title">Clubhouse Center</h1>
         <p class="hero-tagline">
             Office, warehouse, retail, and flex space in the heart of Hunt Valley, Maryland.
         </p>
         <div class="hero-actions">
             <a routerLink="/contact" class="hero-btn hero-btn-primary">Schedule a Tour</a>
-            <a [href]="loopnetUrl" target="_blank" rel="noopener" class="hero-btn hero-btn-ghost">View Available Spaces</a>
+            <a routerLink="/spaces" class="hero-btn hero-btn-ghost">View Available Spaces</a>
         </div>
         <p class="hero-address">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -24,7 +26,7 @@
                     d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            300 Clubhouse Road, Hunt Valley, MD 21031
+            {{ contact.address.full }}
         </p>
     </div>
 
@@ -50,6 +52,10 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a routerLink="/">Home</a>
             <span aria-hidden="true">›</span>
+            @if (state().parent; as parent) {
+            <a [routerLink]="parent.link">{{ parent.label }}</a>
+            <span aria-hidden="true">›</span>
+            }
             <span aria-current="page">{{ state().title }}</span>
         </nav>
         @if (state().eyebrow) {

@@ -1,0 +1,70 @@
+<section class="spaces-section">
+    <div class="container">
+        @if (spaces.length) {
+        <div class="spaces-toolbar">
+            <h2 class="spaces-count">{{ spaces.length }} {{ spaces.length === 1 ? 'space' : 'spaces' }} available now</h2>
+
+            @if (filters().length > 2) {
+            <div class="filter-group" role="group" aria-label="Filter by space type">
+                @for (f of filters(); track f.value) {
+                <button type="button" class="filter-btn" [class.active]="filter() === f.value"
+                    [attr.aria-pressed]="filter() === f.value" (click)="filter.set(f.value)">
+                    {{ f.label }} ({{ f.count }})
+                </button>
+                }
+            </div>
+            }
+        </div>
+
+        <ul class="space-list" role="list">
+            @for (space of visible(); track space.slug) {
+            <li>
+                <article class="space-row">
+                    <a [routerLink]="['/spaces', space.slug]" class="space-photo" tabindex="-1" aria-hidden="true">
+                        <img [src]="space.cover" alt="" loading="lazy" />
+                    </a>
+                    <div class="space-body">
+                        <span class="eyebrow">{{ space.use }} · {{ space.floor }}</span>
+                        <h3 class="space-name">
+                            <a [routerLink]="['/spaces', space.slug]">{{ space.name }}</a>
+                        </h3>
+                        <p class="space-summary">{{ space.summary }}</p>
+                        <p class="space-features">{{ space.cardFeatures.join(' · ') }}</p>
+                    </div>
+                    <div class="space-side">
+                        <dl class="space-stats">
+                            <div>
+                                <dt>Size</dt>
+                                <dd>{{ space.size }}</dd>
+                            </div>
+                            <div>
+                                <dt>Rate</dt>
+                                <dd>{{ space.rate }} @if (space.rateNote) {<span class="rate-note">{{ space.rateNote }}</span>}</dd>
+                            </div>
+                        </dl>
+                        <a [routerLink]="['/spaces', space.slug]" class="view-btn">
+                            View {{ space.name }}
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </li>
+            }
+        </ul>
+        } @else {
+        <div class="no-spaces">
+            <h2>No spaces are listed right now</h2>
+            <p>New space opens up regularly. Get in touch and we'll let you know what's coming available.</p>
+            <a routerLink="/contact" class="view-btn">Contact Us</a>
+        </div>
+        }
+
+        <div class="spaces-help">
+            <p>Not sure which space fits? We can walk you through all of them.</p>
+            <a routerLink="/contact" class="help-btn">Schedule a Tour</a>
+        </div>
+    </div>
+</section>

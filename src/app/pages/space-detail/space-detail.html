@@ -1,0 +1,166 @@
+<div class="space-page">
+    <div class="container">
+
+        <!-- Photo grid -->
+        @if (mosaic().length) {
+        <div class="mosaic" [class]="'count-' + mosaic().length">
+            @for (item of mosaic(); track item.url; let i = $index; let last = $last) {
+            <button type="button" class="mosaic-tile" (click)="openLightbox(i)"
+                [attr.aria-label]="(last && extraCount() ? 'View all ' + gallery().length + ' photos and videos' : (item.type === 'video' ? 'Play video: ' : 'View photo: ') + item.title)">
+                @if (item.type === 'image') {
+                <img [src]="item.url" alt="" [attr.loading]="i === 0 ? null : 'lazy'" />
+                } @else {
+                <video [src]="item.url + '#t=0.1'" preload="metadata" muted playsinline aria-hidden="true"></video>
+                <span class="play-badge" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+                }
+                @if (last && extraCount()) {
+                <span class="more-overlay" aria-hidden="true">
+                    <span class="more-count">+{{ extraCount() }}</span>
+                    <span class="more-label">View all photos &amp; videos</span>
+                </span>
+                }
+            </button>
+            }
+        </div>
+        }
+
+        <!-- Key facts -->
+        <dl class="facts">
+            @for (fact of facts(); track fact.label) {
+            <div class="fact">
+                <dt>{{ fact.label }}</dt>
+                <dd>{{ fact.value }}</dd>
+            </div>
+            }
+        </dl>
+
+        <div class="space-layout">
+            <div class="space-main">
+
+                <section class="space-block" aria-labelledby="about-title">
+                    <h2 id="about-title" class="block-title">About this space</h2>
+                    <ul class="about-list">
+                        @for (line of space().description; track line) {
+                        <li>{{ line }}</li>
+                        }
+                    </ul>
+                </section>
+
+                <section class="space-block" aria-labelledby="info-title">
+                    <h2 id="info-title" class="block-title">Space information</h2>
+                    <dl class="info-grid">
+                        @for (row of info(); track row.label) {
+                        <div class="info-row">
+                            <dt>{{ row.label }}</dt>
+                            <dd>{{ row.value }}</dd>
+                        </div>
+                        }
+                    </dl>
+                    <p class="disclaimer">Lease rate does not include utilities, property expenses, or building services.</p>
+                </section>
+
+                @if (space().amenities.length) {
+                <section class="space-block" aria-labelledby="amenities-title">
+                    <h2 id="amenities-title" class="block-title">Amenities</h2>
+                    <ul class="amenities">
+                        @for (a of space().amenities; track a) {
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            {{ a }}
+                        </li>
+                        }
+                    </ul>
+                </section>
+                }
+
+                @if (floorPlans().length) {
+                <section class="space-block" aria-labelledby="plan-title">
+                    <h2 id="plan-title" class="block-title">{{ floorPlans().length > 1 ? 'Floor plans' : 'Floor plan' }}</h2>
+                    <div class="floor-plans">
+                        @for (plan of floorPlans(); track plan.url; let i = $index) {
+                        <button type="button" class="floor-plan" (click)="openFloorPlan(i)" [attr.aria-label]="'Enlarge ' + plan.title">
+                            <img [src]="plan.url" [alt]="plan.title" loading="lazy" />
+                            <span class="floor-plan-title">{{ plan.title }}</span>
+                        </button>
+                        }
+                    </div>
+                </section>
+                }
+            </div>
+
+            <aside class="space-aside" [attr.aria-label]="'Contact about ' + space().name">
+                <div class="aside-card">
+                    <h2 class="aside-title">Interested in {{ space().name }}?</h2>
+                    <p class="aside-text">Set up a tour or ask us anything. Our leasing team will get back to you quickly.</p>
+                    <div class="aside-actions">
+                        <button type="button" class="aside-btn aside-btn-primary" (click)="scheduleTour()">Schedule a Tour</button>
+                        <button type="button" class="aside-btn aside-btn-outline" (click)="askQuestion()">Ask a Question</button>
+                    </div>
+                    <p class="aside-email">Prefer to talk? Call <a [href]="contact.phoneHref">{{ contact.phone }}</a></p>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Other spaces -->
+        @if (otherSpaces().length) {
+        <section class="others" aria-labelledby="others-title">
+            <h2 id="others-title" class="block-title">Other available spaces</h2>
+            <ul class="others-grid" role="list">
+                @for (other of otherSpaces(); track other.slug) {
+                <li>
+                    <a [routerLink]="['/spaces', other.slug]" class="other-card">
+                        <img [src]="other.cover" alt="" loading="lazy" />
+                        <span>
+                            <span class="other-name">{{ other.name }}</span>
+                            <span class="other-meta">{{ other.use }} · {{ other.size }}</span>
+                        </span>
+                    </a>
+                </li>
+                }
+            </ul>
+            <a routerLink="/spaces" class="all-link">See all available spaces</a>
+        </section>
+        }
+    </div>
+
+    <component-contact [presetMessage]="contactMessage()" [space]="space().name" />
+
+    <!-- Lightbox -->
+    @if (lightboxOpen() && selectedMedia(); as media) {
+    <div class="lightbox-modal" (click)="closeLightbox()">
+        <div class="lightbox-content" role="dialog" aria-modal="true" [attr.aria-label]="media.title"
+            (click)="$event.stopPropagation()">
+            <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Close">×</button>
+
+            @if (lightboxItems().length > 1) {
+            <button type="button" class="lightbox-nav lightbox-prev" (click)="previousMedia()" aria-label="Previous">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <button type="button" class="lightbox-nav lightbox-next" (click)="nextMedia()" aria-label="Next">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+            }
+
+            <div class="lightbox-media">
+                @if (media.type === 'video') {
+                <video [src]="media.url" autoplay controls muted playsinline preload="auto" class="lightbox-video">
+                    Your browser does not support the video tag.
+                </video>
+                } @else {
+                <img [src]="media.url" [alt]="media.title" class="lightbox-image">
+                }
+            </div>
+            <p class="lightbox-title" aria-live="polite">{{ media.title }} ({{ currentIndex() + 1 }} / {{ lightboxItems().length }})</p>
+        </div>
+    </div>
+    }
+</div>

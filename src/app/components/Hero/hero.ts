@@ -3,12 +3,15 @@ import { CommonModule } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { filter, map } from 'rxjs/operators';
+import { contactInfo } from '../../data/info';
+import { spaces } from '../../data/spaces';
 
 interface HeroState {
   isHome: boolean;
   eyebrow?: string;
   title?: string;
   subtitle?: string;
+  parent?: { label: string; link: string }; // extra breadcrumb step, e.g. Available Spaces on a space page
 }
 
 @Component({
@@ -25,7 +28,8 @@ interface HeroState {
 export class HeroComponent {
   private router = inject(Router);
 
-  loopnetUrl = 'https://www.loopnet.com/Listing/300-Clubhouse-Rd-Hunt-Valley-MD/28323828/';
+  contact = contactInfo;
+  hasSpaces = spaces.length > 0; // the "Space Available" badge only shows when spaces are listed
 
   facts = [
     { value: '378,000', label: 'Sq. ft. building' },
@@ -54,6 +58,7 @@ export class HeroComponent {
       eyebrow: route.data['heroEyebrow'],
       title: route.data['heroTitle'],
       subtitle: route.data['heroSubtitle'],
+      parent: route.data['heroParent'],
     };
   }
 }

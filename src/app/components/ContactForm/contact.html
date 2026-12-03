@@ -10,6 +10,11 @@
         <form [formGroup]="contactForm" (ngSubmit)="onSubmit($event)" name="contact" class="contact-form"
           action="https://usebasin.com/f/82e26e6b9b12" method="POST" enctype="multipart/form-data">
 
+          <!-- Which space the visitor asked about (space pages only) - shows up as "space" in Basin -->
+          @if (space) {
+          <input type="hidden" name="space" [value]="space" />
+          }
+
           <div class="form-grid">
             <div class="form-group">
               <label for="name" class="form-label">Name<span class="required-asterisk" aria-hidden="true">*</span></label>
@@ -61,10 +66,8 @@
             <span id="message-error" class="field-error" *ngIf="getFieldError('message')">{{ getFieldError('message') }}</span>
           </div>
 
-          <!-- Implicit render via data attributes — no JS render call needed -->
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAADCoO1rXWiAtGRJ2" data-callback="onTurnstileVerified"
-            data-theme="light">
-          </div>
+          <!-- Cloudflare Turnstile spam check - rendered from contact.ts every time the form appears -->
+          <div #turnstileBox class="turnstile-box"></div>
 
           <p class="submit-hint" *ngIf="!isFormValid && contactForm.dirty" role="status">
             Please complete all required fields above to continue.
@@ -86,16 +89,16 @@
         <div class="contact-card">
           <div class="contact-person">
             <h3 class="person-title">Leasing Contact</h3>
-            <p class="person-name">Bill Caldwell</p>
+            <p class="person-name">{{ contact.leasingContact }}</p>
           </div>
           <div class="contact-details">
             <div class="contact-item">
               <lucide-icon name="mail" class="contact-icon" aria-hidden="true"></lucide-icon>
-              <a href="mailto:clubhousepropmd@msn.com" class="contact-link">clubhousepropmd@msn.com</a>
+              <a [href]="contact.emailHref" class="contact-link">{{ contact.email }}</a>
             </div>
             <div class="contact-item">
               <lucide-icon name="phone" class="contact-icon" aria-hidden="true"></lucide-icon>
-              <a href="tel:+14109356062" class="contact-link">(410) 935-6062</a>
+              <a [href]="contact.phoneHref" class="contact-link">{{ contact.phone }}</a>
             </div>
           </div>
         </div>

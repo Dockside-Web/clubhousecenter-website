@@ -9,9 +9,7 @@
       <ul id="main-nav-links" class="nav-links" [class.open]="isMobileMenuOpen">
         <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileMenu()">Home</a></li>
         <li><a routerLink="/location" routerLinkActive="active" (click)="closeMobileMenu()">Location</a></li>
-        <li><a routerLink="/property-overview" routerLinkActive="active" (click)="closeMobileMenu()">Property Overview</a></li>
-        <li><a href="https://www.loopnet.com/Listing/300-Clubhouse-Rd-Hunt-Valley-MD/28323828/" target="_blank"
-            rel="noopener" (click)="closeMobileMenu()">View Available Spaces</a></li>
+        <li><a routerLink="/spaces" routerLinkActive="active" (click)="closeMobileMenu()">Available Spaces</a></li>
         <li><a routerLink="/contact" routerLinkActive="active" class="cta-button" (click)="closeMobileMenu()">Contact Us</a></li>
       </ul>
       <button type="button" class="mobile-menu-toggle" (click)="toggleMobileMenu()"

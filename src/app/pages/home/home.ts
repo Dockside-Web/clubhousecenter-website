@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CtaBandComponent } from '../../components/cta-band/cta-band';
 import { LucideIconsModule } from '../../lucide.module';
+import { spaces } from '../../data/spaces';
 
 interface Image {
     id: number;
@@ -22,7 +23,8 @@ interface Image {
     styleUrls: ['./home.css']
 })
 export class HomePage {
-    
+    spaces = spaces;
+
     transportation = [
         {
           transportation: 'MTA Light Rail',
@@ -82,6 +84,13 @@ export class HomePage {
         }
     ];
 
+
+    amenities = [
+        { icon: 'lock', label: '24/7 Secure Building Access' },
+        { icon: 'user-check', label: 'On-site Property Management' },
+        { icon: 'fan', label: 'Energy-Efficient HVAC Systems' },
+        { icon: 'circle-parking', label: 'On-site Parking' },
+    ];
 
     currentIndex = 0;
   showControls = false;

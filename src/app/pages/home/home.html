@@ -1,5 +1,38 @@
 <!-- Transportation Section -->
 <section class="section">
+<!-- Available Spaces (compact) -->
+    @if (spaces.length) {
+    <div class="container home-block">
+        <div class="block-heading block-heading-row">
+            <div>
+                <span class="eyebrow">Available Now</span>
+                <h2 class="block-title">Spaces ready to lease</h2>
+            </div>
+            <a routerLink="/spaces" class="see-all-link">
+                See all spaces
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+            </a>
+        </div>
+        <ul class="mini-spaces" role="list">
+            @for (space of spaces; track space.slug) {
+            <li>
+                <a [routerLink]="['/spaces', space.slug]" class="mini-space">
+                    <img [src]="space.cover" alt="" loading="lazy" />
+                    <span class="mini-space-body">
+                        <span class="mini-space-meta">{{ space.use }}</span>
+                        <span class="mini-space-name">{{ space.name }}</span>
+                        <span class="mini-space-size">{{ space.size }}</span>
+                    </span>
+                </a>
+            </li>
+            }
+        </ul>
+    </div>
+    }
+
     <div class="container home-block">
         <div class="block-heading">
             <span class="eyebrow">Getting Here</span>
@@ -36,6 +69,11 @@
         <div class="block-heading">
             <span class="eyebrow">The Building</span>
             <h2 class="block-title">Built for business</h2>
+            <p class="about-text">
+                Clubhouse Center is a premium office and industrial warehouse building with modern amenities and
+                flexible floor plans for businesses of all sizes. Located in the heart of the Hunt Valley business
+                community, it's an ideal place to establish or expand your company.
+            </p>
         </div>
         <div class="specs-layout">
             <figure class="specs-photo">
@@ -60,6 +98,20 @@
                     </dl>
                 </div>
                 }
+                <div class="spec-group spec-group-wide">
+                    <h3 class="spec-group-title">
+                        <span class="spec-group-icon"><lucide-icon name="user-check" [size]="18" aria-hidden="true" /></span>
+                        Building Amenities
+                    </h3>
+                    <ul class="amenity-list">
+                        @for (amenity of amenities; track amenity.label) {
+                        <li>
+                            <lucide-icon [name]="amenity.icon" class="amenity-icon" [size]="18" aria-hidden="true" />
+                            {{ amenity.label }}
+                        </li>
+                        }
+                    </ul>
+                </div>
             </div>
         </div>
     </div>

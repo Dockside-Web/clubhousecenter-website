@@ -10,6 +10,7 @@ import { PLATFORM_ID } from '@angular/core';
 import { HeroComponent } from "./components/Hero/hero";
 
 const SITE_URL = 'https://clubhousecenter.com';
+const DEFAULT_SHARE_IMAGE = '/assets/images/Flag.jpg';
 
 @Component({
   selector: 'app-root',
@@ -59,6 +60,11 @@ export class AppComponent {
     this.meta.updateTag({ property: 'og:title', content: pageTitle });
     this.meta.updateTag({ name: 'twitter:title', content: pageTitle });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+
+    // Link-preview photo: a page can set `data.image` (e.g. a space's cover photo); otherwise the default
+    const image = SITE_URL + encodeURI(route.data['image'] ?? DEFAULT_SHARE_IMAGE);
+    this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ name: 'twitter:image', content: image });
 
     if (description) {
       this.meta.updateTag({ name: 'description', content: description });
